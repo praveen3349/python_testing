@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ app_name }} | Deployment Test</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="brand">⚡ DeployTest</div>
+        <span class="badge">HOSTING TEST</span>
+    </nav>
+
+    <main class="container">
+        <section class="hero">
+            <div>
+                <p class="eyebrow">PYTHON • FLASK • CLOUD</p>
+                <h1>Deployment is <span>working.</span></h1>
+                <p class="subtitle">
+                    A clean test application for checking Git deployment, Python dependencies,
+                    environment variables, health checks, and production hosting.
+                </p>
+                <div class="buttons">
+                    <a class="btn primary" href="/health" target="_blank">Check Health</a>
+                    <a class="btn secondary" href="/api/status" target="_blank">View API</a>
+                </div>
+            </div>
+
+            <div class="status-card">
+                <div class="pulse"></div>
+                <p>APPLICATION STATUS</p>
+                <h2>Online</h2>
+                <small>Server is responding normally</small>
+            </div>
+        </section>
+
+        <section class="grid">
+            <div class="card">
+                <div class="icon">🐍</div>
+                <h3>Python + Flask</h3>
+                <p>Lightweight backend with a simple production WSGI entry point.</p>
+            </div>
+            <div class="card">
+                <div class="icon">📦</div>
+                <h3>Requirements</h3>
+                <p>Dependencies are defined in <code>requirements.txt</code>.</p>
+            </div>
+            <div class="card">
+                <div class="icon">❤️</div>
+                <h3>Health Check</h3>
+                <p>Use <code>/health</code> to verify that the deployed service is alive.</p>
+            </div>
+            <div class="card">
+                <div class="icon">🚀</div>
+                <h3>Production Ready</h3>
+                <p>Includes Gunicorn, Docker support, and a deployment checklist.</p>
+            </div>
+        </section>
+
+        <section class="info">
+            <h2>Deployment Information</h2>
+            <div class="info-grid">
+                <div><span>Environment</span><strong>{{ environment }}</strong></div>
+                <div><span>Framework</span><strong>Flask 3</strong></div>
+                <div><span>Server</span><strong>Gunicorn</strong></div>
+                <div><span>Last Render</span><strong>{{ time }}</strong></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        DeployTest • Built for DevOps / hosting verification
+    </footer>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
